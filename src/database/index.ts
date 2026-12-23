@@ -41,12 +41,16 @@ async function createTables(): Promise<void> {
     "SELECT name FROM sqlite_master WHERE type='table' AND name='products'"
   );
   
-  if (result.length > 0) {
-    console.log('Database already initialized');
-    return;
+  const tablesExist = result.length > 0;
+  
+  if (tablesExist) {
+    console.log('Tables already exist, checking default data...');
+  } else {
+    console.log('Initializing database schema...');
   }
   
-  console.log('Initializing database schema...');
+  // Always create tables (IF NOT EXISTS handles duplicates)
+  if (!tablesExist) {
   
   // Create all tables
   await db.execute(`
@@ -271,8 +275,10 @@ async function createTables(): Promise<void> {
         notes TEXT
     );
   `);
+  } // End of CREATE TABLES block
 
-  // Insert default data
+  // Always insert default data (INSERT OR IGNORE handles duplicates)
+  console.log('Ensuring default data exists...');
   await db.execute(`
     INSERT OR IGNORE INTO warehouses (code, name, is_default, is_active) 
     VALUES ('KHO01', 'Kho chính', 1, 1);
