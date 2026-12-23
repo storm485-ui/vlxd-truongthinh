@@ -8,14 +8,16 @@
     "opener:default",
     "dialog:default",
     "sql:default",
+    "sql:allow-load",
+    "sql:allow-execute",
+    "sql:allow-select",
+    "sql:allow-close",
     "fs:default",
     "fs:allow-read-text-file",
     "fs:allow-read-file",
     {
       "identifier": "fs:scope",
-      "allow": [
-        { "path": "**" }
-      ]
+      "allow": [{ "path": "**" }]
     }
   ]
 }
