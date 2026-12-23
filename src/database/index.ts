@@ -1,14 +1,14 @@
 import Database from '@tauri-apps/plugin-sql';
-import { appDataDir } from '@tauri-apps/api/path';
+import { appDataDir, join } from '@tauri-apps/api/path';
 
 let db: Database | null = null;
 
 export async function initDatabase(): Promise<Database> {
   if (db) return db;
   
-  // Get app data directory and create database path
+  // Get app data directory and create database path with proper separator
   const dataDir = await appDataDir();
-  const dbPath = `${dataDir}vlxd.db`;
+  const dbPath = await join(dataDir, 'vlxd.db');
   console.log('Database path:', dbPath);
   
   // Connect to SQLite database
