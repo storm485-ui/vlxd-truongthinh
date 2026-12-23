@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import { readFile } from '@tauri-apps/plugin-fs';
 import { getDatabase } from '../database';
 
 // Types for imported data
@@ -40,7 +41,9 @@ function parseVietnameseNumber(value: any): number {
 // Import customers from Cong_no_khach_hang.xlsx
 export async function importCustomers(filePath: string): Promise<{ success: number; errors: string[] }> {
   const db = await getDatabase();
-  const workbook = XLSX.readFile(filePath);
+  // Read file using Tauri fs plugin (returns Uint8Array)
+  const fileData = await readFile(filePath);
+  const workbook = XLSX.read(fileData, { type: 'array' });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   const data = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' }) as any[][];
   
@@ -79,7 +82,9 @@ export async function importCustomers(filePath: string): Promise<{ success: numb
 // Import suppliers from Cong_no_nha_cung_cap.xlsx
 export async function importSuppliers(filePath: string): Promise<{ success: number; errors: string[] }> {
   const db = await getDatabase();
-  const workbook = XLSX.readFile(filePath);
+  // Read file using Tauri fs plugin
+  const fileData = await readFile(filePath);
+  const workbook = XLSX.read(fileData, { type: 'array' });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   const data = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' }) as any[][];
   
@@ -116,7 +121,9 @@ export async function importSuppliers(filePath: string): Promise<{ success: numb
 // Import products from Tong_hop_nhap_xuat_ton_kho.xlsx
 export async function importProducts(filePath: string): Promise<{ success: number; errors: string[] }> {
   const db = await getDatabase();
-  const workbook = XLSX.readFile(filePath);
+  // Read file using Tauri fs plugin
+  const fileData = await readFile(filePath);
+  const workbook = XLSX.read(fileData, { type: 'array' });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   const data = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' }) as any[][];
   
