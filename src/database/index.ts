@@ -1,23 +1,24 @@
 import Database from '@tauri-apps/plugin-sql';
-import { appDataDir, join } from '@tauri-apps/api/path';
 
 let db: Database | null = null;
 
 export async function initDatabase(): Promise<Database> {
   if (db) return db;
   
-  // Get app data directory and create database path with proper separator
-  const dataDir = await appDataDir();
-  const dbPath = await join(dataDir, 'vlxd.db');
-  console.log('Database path:', dbPath);
-  
-  // Connect to SQLite database
-  db = await Database.load(`sqlite:${dbPath}`);
-  
-  // Run schema if tables don't exist
-  await createTables();
-  
-  return db;
+  try {
+    // Use simple path - Tauri sql plugin handles app data directory automatically
+    console.log('Connecting to database...');
+    db = await Database.load('sqlite:vlxd.db');
+    console.log('Database connected successfully!');
+    
+    // Run schema if tables don't exist
+    await createTables();
+    
+    return db;
+  } catch (error) {
+    console.error('Database initialization failed:', error);
+    throw error;
+  }
 }
 
 export async function getDatabase(): Promise<Database> {
