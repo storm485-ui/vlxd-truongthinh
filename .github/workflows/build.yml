@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:  # Cho phép chạy thủ công từ GitHub
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -34,7 +37,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: v__VERSION__
-          releaseName: 'VLXD Trường Thịnh v__VERSION__'
+          releaseName: 'VLXD Truong Thinh v__VERSION__'
           releaseBody: 'Phần mềm quản lý vật liệu xây dựng'
           releaseDraft: false
           prerelease: false
