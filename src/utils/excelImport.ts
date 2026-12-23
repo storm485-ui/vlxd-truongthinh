@@ -139,7 +139,7 @@ export async function importProducts(filePath: string): Promise<{ success: numbe
   const groups = new Map<string, number>();
   
   // Data starts from row 9 (index 8)
-  // Columns: 0=Mã SKU, 1=Tên hàng, 2=ĐVT, 3=Nhóm, 4=Tồn đầu SL, 5=Tồn đầu GT, ...10=Tồn cuối SL, 11=Tồn cuối GT
+  // Columns based on Excel: 0=Mã SKU, 1=Tên hàng, 2=ĐVT, 3=Nhóm, 4=Tồn đầu SL, 5=Tồn đầu GT
   
   for (let i = 9; i < data.length; i++) {
     const row = data[i];
@@ -150,8 +150,8 @@ export async function importProducts(filePath: string): Promise<{ success: numbe
       name: String(row[1]).trim(),
       unit: String(row[2] || 'Cái').trim(),
       group_name: String(row[3] || 'Khác').trim(),
-      quantity: parseVietnameseNumber(row[10]), // Tồn cuối kỳ SL
-      value: parseVietnameseNumber(row[11]) // Tồn cuối kỳ GT
+      quantity: parseVietnameseNumber(row[4]), // Tồn đầu kỳ SL (cột 4)
+      value: parseVietnameseNumber(row[5]) // Tồn đầu kỳ GT (cột 5)
     };
     
     try {
