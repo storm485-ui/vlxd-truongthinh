@@ -1,4 +1,5 @@
 import Database from '@tauri-apps/plugin-sql';
+import { invoke } from '@tauri-apps/api/core';
 
 let db: Database | null = null;
 
@@ -6,10 +7,13 @@ export async function initDatabase(): Promise<Database> {
   if (db) return db;
   
   try {
-    // Use in-memory database for testing (data will be lost on app close)
-    // TODO: Change to file-based database after testing
-    console.log('Connecting to in-memory database...');
-    db = await Database.load('sqlite::memory:');
+    // Get database path from Rust (creates directory if needed)
+    const dbPath = await invoke<string>('get_database_path');
+    console.log('Database path from Rust:', dbPath);
+    
+    // Connect to SQLite database with the proper path
+    console.log('Connecting to database...');
+    db = await Database.load(`sqlite:${dbPath}`);
     console.log('Database connected successfully!');
     
     // Run schema if tables don't exist
