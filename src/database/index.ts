@@ -6,9 +6,10 @@ export async function initDatabase(): Promise<Database> {
   if (db) return db;
   
   try {
-    // Use simple path - Tauri sql plugin handles app data directory automatically
-    console.log('Connecting to database...');
-    db = await Database.load('sqlite:vlxd.db');
+    // Use in-memory database for testing (data will be lost on app close)
+    // TODO: Change to file-based database after testing
+    console.log('Connecting to in-memory database...');
+    db = await Database.load('sqlite::memory:');
     console.log('Database connected successfully!');
     
     // Run schema if tables don't exist

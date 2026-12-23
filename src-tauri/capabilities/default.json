@@ -7,6 +7,9 @@
     "core:default",
     "opener:default",
     "dialog:default",
-    "sql:default"
+    "sql:default",
+    "fs:default",
+    "fs:allow-read-text-file",
+    "fs:allow-read-file"
   ]
 }
