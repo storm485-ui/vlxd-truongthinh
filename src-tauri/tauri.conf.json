@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "VLXD Trường Thịnh",
+  "productName": "VLXD Truong Thinh",
   "version": "1.0.0",
   "identifier": "com.truongthinh.vlxd",
   "build": {
